@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louhan Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center p-4 py-8">
+
+  <!-- Card Container -->
+  <div class="w-full max-w-lg mx-auto">
+    <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-8 text-center">
+        <div class="flex items-center justify-center gap-3 mb-2">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-wide">Louhan Marketplace</h1>
+        </div>
+        <p class="text-blue-100 text-sm sm:text-base">Form Pemesanan Ikan Louhan</p>
+      </div>
+
+      <!-- Form Body -->
+      <div class="px-6 py-8">
+        <!-- Notification Area -->
+        <div id="notification" class="hidden mb-6 px-4 py-3 rounded-lg text-sm font-medium"></div>
+
+        <form id="order-form" class="space-y-5" novalidate>
+
+          <!-- Nama Pembeli -->
+          <div>
+            <label for="nama-pembeli" class="block text-sm font-semibold text-blue-700 mb-1">Nama Pembeli <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="nama-pembeli"
+              name="nama-pembeli"
+              placeholder="Masukkan nama lengkap"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p id="error-nama-pembeli" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Nomor Telepon -->
+          <div>
+            <label for="nomor-telepon" class="block text-sm font-semibold text-blue-700 mb-1">Nomor Telepon <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="nomor-telepon"
+              name="nomor-telepon"
+              placeholder="Contoh: 081234567890"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p id="error-nomor-telepon" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Alamat -->
+          <div>
+            <label for="alamat" class="block text-sm font-semibold text-blue-700 mb-1">Alamat <span class="text-red-500">*</span></label>
+            <textarea
+              id="alamat"
+              name="alamat"
+              placeholder="Masukkan alamat lengkap"
+              required
+              rows="3"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
+            ></textarea>
+            <p id="error-alamat" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Metode Pengiriman -->
+          <div>
+            <label for="metode-pengiriman" class="block text-sm font-semibold text-blue-700 mb-1">Metode Pengiriman <span class="text-red-500">*</span></label>
+            <select
+              id="metode-pengiriman"
+              name="metode-pengiriman"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-white"
+            >
+              <option value="">-- Pilih Metode --</option>
+              <option value="Diambil">Diambil</option>
+              <option value="Dikirim">Dikirim</option>
+            </select>
+            <p id="error-metode-pengiriman" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Jenis Louhan -->
+          <div>
+            <label for="jenis-louhan" class="block text-sm font-semibold text-blue-700 mb-1">Jenis Louhan <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="jenis-louhan"
+              name="jenis-louhan"
+              placeholder="Contoh: Cencu, Kamfa, Thaisilk"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p id="error-jenis-louhan" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Ukuran -->
+          <div>
+            <label for="ukuran" class="block text-sm font-semibold text-blue-700 mb-1">Ukuran <span class="text-red-500">*</span></label>
+            <input
+              type="text"
+              id="ukuran"
+              name="ukuran"
+              placeholder="Contoh: 15 cm"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p id="error-ukuran" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Jumlah -->
+          <div>
+            <label for="jumlah" class="block text-sm font-semibold text-blue-700 mb-1">Jumlah <span class="text-red-500">*</span></label>
+            <input
+              type="number"
+              id="jumlah"
+              name="jumlah"
+              min="1"
+              placeholder="0"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p id="error-jumlah" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Budget / Penawaran Harga -->
+          <div>
+            <label for="budget" class="block text-sm font-semibold text-blue-700 mb-1">Budget / Penawaran Harga</label>
+            <input
+              type="text"
+              id="budget"
+              name="budget"
+              placeholder="Contoh: Rp 500.000 per ekor (opsional)"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <p class="mt-1 text-xs text-gray-400">Harga final akan dikonfirmasi admin via WhatsApp</p>
+          </div>
+
+          <!-- Catatan -->
+          <div>
+            <label for="catatan" class="block text-sm font-semibold text-blue-700 mb-1">Catatan Tambahan</label>
+            <textarea
+              id="catatan"
+              name="catatan"
+              placeholder="Contoh: Minta yang warna cerah, kepala besar, dll."
+              rows="2"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Metode Pembayaran -->
+          <div>
+            <label for="metode-pembayaran" class="block text-sm font-semibold text-blue-700 mb-1">Metode Pembayaran <span class="text-red-500">*</span></label>
+            <select
+              id="metode-pembayaran"
+              name="metode-pembayaran"
+              required
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-white"
+            >
+              <option value="">-- Pilih Metode Pembayaran --</option>
+              <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+              <option value="Transfer Bank (BRI)">Transfer Bank (BRI)</option>
+              <option value="Transfer Bank (Mandiri)">Transfer Bank (Mandiri)</option>
+              <option value="Transfer Bank (BNI)">Transfer Bank (BNI)</option>
+              <option value="QRIS">QRIS</option>
+              <option value="COD">COD (Bayar di Tempat)</option>
+            </select>
+            <p id="error-metode-pembayaran" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Upload Bukti TF -->
+          <div id="bukti-tf-wrapper">
+            <label for="bukti-tf" class="block text-sm font-semibold text-blue-700 mb-1">Bukti Transfer <span class="text-red-500">*</span></label>
+            <div class="border-2 border-dashed border-gray-300 rounded-lg px-3 py-4 text-center hover:border-blue-400 transition cursor-pointer" onclick="document.getElementById('bukti-tf').click()">
+              <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <p id="bukti-tf-label" class="text-sm text-gray-500">Klik untuk upload foto bukti transfer</p>
+              <p class="text-xs text-gray-400 mt-1">JPG, PNG, max 5MB</p>
+            </div>
+            <input type="file" id="bukti-tf" name="bukti-tf" accept="image/*" class="hidden" />
+            <p id="error-bukti-tf" class="hidden mt-1 text-xs text-red-500"></p>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm py-3 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Kirim Pesanan
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-blue-400 text-xs mt-4">&copy; 2025 Louhan Marketing. All rights reserved.</p>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwoh3pulR58aHzG4I0-4OfYv6Aczyh2kozey_4qQnRjsDX7HVKs-LkaNDKCb5R9RAG1Aw/exec";
+
+    // Calculator
+    function formatRupiah(number) {
+      return "Rp " + number.toLocaleString("id-ID");
+    }
+
+    // Event listeners untuk Calculator
+    document.getElementById("jumlah").addEventListener("input", function() {});
+
+    // Validator
+    function showError(fieldId, message) {
+      const errorEl = document.getElementById("error-" + fieldId);
+      const inputEl = document.getElementById(fieldId);
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove("hidden");
+      }
+      if (inputEl) {
+        inputEl.style.borderColor = "#ef4444";
+      }
+    }
+
+    function clearError(fieldId) {
+      const errorEl = document.getElementById("error-" + fieldId);
+      const inputEl = document.getElementById(fieldId);
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.classList.add("hidden");
+      }
+      if (inputEl) {
+        inputEl.style.borderColor = "";
+      }
+    }
+
+    // Toggle bukti TF berdasarkan metode pembayaran
+    document.getElementById("metode-pembayaran").addEventListener("change", function () {
+      const wrapper = document.getElementById("bukti-tf-wrapper");
+      if (this.value === "COD") {
+        wrapper.classList.add("hidden");
+        document.getElementById("bukti-tf").value = "";
+        document.getElementById("bukti-tf-label").textContent = "Klik untuk upload foto bukti transfer";
+        clearError("bukti-tf");
+      } else {
+        wrapper.classList.remove("hidden");
+      }
+    });
+
+    // Preview nama file yang dipilih
+    document.getElementById("bukti-tf").addEventListener("change", function () {
+      const label = document.getElementById("bukti-tf-label");
+      if (this.files && this.files[0]) {
+        label.textContent = "✅ " + this.files[0].name;
+        clearError("bukti-tf");
+      } else {
+        label.textContent = "Klik untuk upload foto bukti transfer";
+      }
+    });
+
+    function validateForm() {
+      const requiredFields = [
+        "nama-pembeli",
+        "nomor-telepon",
+        "alamat",
+        "metode-pengiriman",
+        "jenis-louhan",
+        "ukuran",
+        "jumlah",
+        "metode-pembayaran",
+      ];
+
+      let isValid = true;
+
+      for (const fieldId of requiredFields) {
+        const el = document.getElementById(fieldId);
+        const value = el ? el.value.trim() : "";
+
+        if (!value) {
+          showError(fieldId, "Field ini wajib diisi");
+          isValid = false;
+          continue;
+        }
+
+        if (fieldId === "nomor-telepon") {
+          if (!/^\d+$/.test(value)) {
+            showError(fieldId, "Nomor telepon harus berupa angka");
+            isValid = false;
+            continue;
+          }
+        }
+
+        if (fieldId === "jumlah") {
+          if (parseInt(value) <= 0) {
+            showError(fieldId, "Jumlah harus berupa angka positif");
+            isValid = false;
+            continue;
+          }
+        }
+
+        clearError(fieldId);
+      }
+
+      // Validasi bukti TF (wajib kecuali COD)
+      const metodePembayaran = document.getElementById("metode-pembayaran").value;
+      if (metodePembayaran && metodePembayaran !== "COD") {
+        const fileInput = document.getElementById("bukti-tf");
+        if (!fileInput.files || fileInput.files.length === 0) {
+          showError("bukti-tf", "Bukti transfer wajib diupload");
+          isValid = false;
+        } else {
+          const file = fileInput.files[0];
+          if (file.size > 5 * 1024 * 1024) {
+            showError("bukti-tf", "Ukuran file maksimal 5MB");
+            isValid = false;
+          } else {
+            clearError("bukti-tf");
+          }
+        }
+      }
+
+      return isValid;
+    }
+
+    // Loader
+    function setLoading(isLoading) {
+      const btn = document.getElementById("submit-btn");
+      if (isLoading) {
+        btn.disabled = true;
+        btn.textContent = "Mengirim...";
+      } else {
+        btn.disabled = false;
+        btn.textContent = "Kirim Pesanan";
+      }
+    }
+
+    // Notifier
+    let notifTimer = null;
+    function showNotification(type, message) {
+      const el = document.getElementById("notification");
+      el.className = "mb-6 px-4 py-3 rounded-lg text-sm font-medium border";
+      if (type === "success") {
+        el.classList.add("bg-green-50", "border-green-400", "text-green-700");
+      } else {
+        el.classList.add("bg-red-50", "border-red-400", "text-red-700");
+      }
+      el.textContent = message;
+      el.classList.remove("hidden");
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (notifTimer) clearTimeout(notifTimer);
+      notifTimer = setTimeout(() => el.classList.add("hidden"), 5000);
+    }
+
+    // Submitter
+    function buildPayload(buktiTfBase64, buktiTfMime, buktiTfName) {
+      return {
+        timestamp: new Date().toISOString(),
+        namaPembeli: document.getElementById("nama-pembeli").value.trim(),
+        nomorTelepon: document.getElementById("nomor-telepon").value.trim(),
+        alamat: document.getElementById("alamat").value.trim(),
+        metodePengiriman: document.getElementById("metode-pengiriman").value,
+        metodePembayaran: document.getElementById("metode-pembayaran").value,
+        jenisLouhan: document.getElementById("jenis-louhan").value.trim(),
+        ukuran: document.getElementById("ukuran").value.trim(),
+        jumlah: parseInt(document.getElementById("jumlah").value),
+        budget: document.getElementById("budget").value.trim() || "-",
+        catatan: document.getElementById("catatan").value.trim() || "-",
+        buktiTfBase64: buktiTfBase64 || null,
+        buktiTfMime: buktiTfMime || null,
+        buktiTfName: buktiTfName || null,
+      };
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        // Kompres gambar sebelum kirim
+        const canvas = document.createElement("canvas");
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          // Max 800px lebar/tinggi
+          const MAX = 800;
+          let w = img.width, h = img.height;
+          if (w > MAX || h > MAX) {
+            if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+            else { w = Math.round(w * MAX / h); h = MAX; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          const base64 = canvas.toDataURL("image/jpeg", 0.7).split(",")[1];
+          resolve(base64);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function submitForm(event) {
+      event.preventDefault();
+      document.getElementById("notification").classList.add("hidden");
+      if (!validateForm()) return;
+      setLoading(true);
+
+      try {
+        const fileInput = document.getElementById("bukti-tf");
+        const metodePembayaran = document.getElementById("metode-pembayaran").value;
+        let buktiTfUrl = null;
+
+        // Step 1: Upload foto ke Drive dulu (kalau bukan COD)
+        if (metodePembayaran !== "COD" && fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          const base64 = await readFileAsBase64(file);
+          const uploadRes = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              mode: "upload",
+              fileBase64: base64,
+              fileMime: "image/jpeg",
+              fileName: file.name.replace(/\.[^.]+$/, "") + "_" + Date.now() + ".jpg",
+            }),
+          });
+          const uploadData = await uploadRes.json();
+          if (uploadData.status !== "success") throw new Error("Gagal upload bukti transfer");
+          buktiTfUrl = uploadData.url;
+        }
+
+        // Step 2: Kirim data ke spreadsheet
+        const payload = {
+          mode: "save",
+          timestamp: new Date().toISOString(),
+          namaPembeli: document.getElementById("nama-pembeli").value.trim(),
+          nomorTelepon: document.getElementById("nomor-telepon").value.trim(),
+          alamat: document.getElementById("alamat").value.trim(),
+          metodePengiriman: document.getElementById("metode-pengiriman").value,
+          metodePembayaran: metodePembayaran,
+          buktiTfUrl: buktiTfUrl,
+          jenisLouhan: document.getElementById("jenis-louhan").value.trim(),
+          ukuran: document.getElementById("ukuran").value.trim(),
+          jumlah: parseInt(document.getElementById("jumlah").value),
+          budget: document.getElementById("budget").value.trim() || "-",
+          catatan: document.getElementById("catatan").value.trim() || "-",
+        };
+
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          showNotification("success", "✅ Pesanan berhasil dikirim! Admin akan konfirmasi harga via WhatsApp.");
+          document.getElementById("order-form").reset();
+          document.getElementById("bukti-tf-label").textContent = "Klik untuk upload foto bukti transfer";
+          document.getElementById("bukti-tf-wrapper").classList.remove("hidden");
+        } else {
+          showNotification("error", "❌ Gagal menyimpan pesanan: " + (result.message || "Coba lagi."));
+        }
+      } catch (err) {
+        showNotification("error", "❌ Terjadi kesalahan: " + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    document.getElementById("order-form").addEventListener("submit", submitForm);
+  </script>
+
+</body>
+</html>
